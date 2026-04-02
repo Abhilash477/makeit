@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAKE IT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="main">
+    <h1>🎨 MAKE IT</h1>
+    <p>Turn your photos into  cartoons</p>
+
+    <form method="POST" enctype="multipart/form-data" class="upload-box">
+        <input type="file" name="file" required>
+        <button type="submit"> magic</button>
+    </form>
+
+    {% if original %}
+    <div class="gallery">
+        <div class="card">
+            <h3>Original</h3>
+            <img src="/{{ original }}">
+        </div>
+
+        <div class="card">
+            <h3>Cartoon</h3>
+            <img src="/{{ cartoon }}">
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
